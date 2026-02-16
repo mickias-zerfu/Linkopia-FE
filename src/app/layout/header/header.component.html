@@ -1,0 +1,131 @@
+<header class="sticky top-0 z-50 backdrop-blur-md" [style.background]=" 'var(--bg-header)' "
+  [style.borderBottom]=" '1px solid var(--border-subtle)' " [style.boxShadow]=" 'var(--shadow-header)' ">
+  <div class="container mx-auto h-16 flex items-center justify-between px-4">
+
+    <!-- Logo -->
+    <a routerLink="/" class="flex items-center gap-2 text-xl font-extrabold"
+      style="font-family: Catamaran; color: var(--text-primary)">
+      🌿
+      <span style="color: var(--primary)">Linkopia</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium"
+      style="font-family: Ubuntu; color: var(--text-secondary)">
+
+      <!-- Guest -->
+      <ng-container *ngIf="isGuest()">
+        <a routerLink="/freelancers" class="nav-link">Find Talent</a>
+        <a routerLink="/jobs" class="nav-link">Find Work</a>
+        <a routerLink="/auth/login" class="nav-link">Log in</a>
+
+        <a routerLink="/auth/register" class="primary-btn">
+          Sign up
+        </a>
+      </ng-container>
+
+      <!-- Freelancer -->
+      <ng-container *ngIf="isFreelancer()">
+        <a routerLink="/jobs" class="nav-link">Find Work</a>
+        <a routerLink="/contracts" class="nav-link">My Jobs</a>
+        <a routerLink="/messages" class="nav-link">Messages</a>
+        <a routerLink="/profile" class="nav-link font-semibold">Profile</a>
+      </ng-container>
+
+      <!-- Client -->
+      <ng-container *ngIf="isClient()">
+        <a routerLink="/freelancers" class="nav-link">Find Talent</a>
+
+        <a routerLink="/client/post-job" class="primary-btn">
+          Post a Job
+        </a>
+
+        <a routerLink="/messages" class="nav-link">Messages</a>
+        <a routerLink="/profile" class="nav-link font-semibold">Profile</a>
+      </ng-container>
+
+      <!-- Admin -->
+      <ng-container *ngIf="isAdmin()">
+        <a routerLink="/admin" class="nav-link">Dashboard</a>
+        <a routerLink="/admin/users" class="nav-link">Users</a>
+        <a routerLink="/admin/jobs" class="nav-link">Jobs</a>
+      </ng-container>
+
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="flex items-center gap-3">
+
+      <!-- Theme Toggle -->
+      <button (click)="toggleTheme()" class="theme-toggle" title="Toggle theme">
+        <span *ngIf="!isDark()">🌙</span>
+        <span *ngIf="isDark()">☀️</span>
+      </button>
+
+      <!-- Mobile Menu Button -->
+      <button class="md:hidden relative z-50 w-10 h-10 flex items-center justify-center" (click)="toggleMobileMenu()"
+        aria-label="Toggle menu" style="color: var(--text-primary)">
+        <span class="absolute h-0.5 w-6 bg-current transition-all duration-300" [class.rotate-45]="isMobileMenuOpen()"
+          [class.translate-y-0]="isMobileMenuOpen()" [class.-translate-y-2]="!isMobileMenuOpen()"></span>
+
+        <span class="absolute h-0.5 w-6 bg-current transition-opacity duration-200"
+          [class.opacity-0]="isMobileMenuOpen()"></span>
+
+        <span class="absolute h-0.5 w-6 bg-current transition-all duration-300" [class.-rotate-45]="isMobileMenuOpen()"
+          [class.translate-y-0]="isMobileMenuOpen()" [class.translate-y-2]="!isMobileMenuOpen()"></span>
+      </button>
+    </div>
+
+  </div>
+  <!-- Mobile Menu -->
+  <aside class="fixed top-0 right-0 h-full w-[85%] max-w-sm
+         bg-white dark:bg-slate-950 z-50
+         transform translate-x-full
+         transition-transform duration-300 ease-in-out
+         md:hidden flex flex-col pt-20 px-6" [class.translate-x-0]="isMobileMenuOpen()">
+
+
+    <nav class="flex flex-col gap-6 text-lg font-medium">
+
+      <!-- Guest -->
+      <ng-container *ngIf="isGuest()">
+        <a routerLink="/freelancers" (click)="closeMobileMenu()">Find Talent</a>
+        <a routerLink="/jobs" (click)="closeMobileMenu()">Find Work</a>
+        <a routerLink="/auth/login" (click)="closeMobileMenu()">Log in</a>
+
+        <a routerLink="/auth/register" (click)="closeMobileMenu()"
+          class="mt-4 bg-linkopia-primary text-white py-3 text-center rounded-full">
+          Sign up
+        </a>
+      </ng-container>
+
+      <!-- Freelancer -->
+      <ng-container *ngIf="isFreelancer()">
+        <a routerLink="/jobs" (click)="closeMobileMenu()">Find Work</a>
+        <a routerLink="/contracts" (click)="closeMobileMenu()">My Jobs</a>
+        <a routerLink="/messages" (click)="closeMobileMenu()">Messages</a>
+        <a routerLink="/profile" (click)="closeMobileMenu()">Profile</a>
+      </ng-container>
+
+      <!-- Client -->
+      <ng-container *ngIf="isClient()">
+        <a routerLink="/freelancers" (click)="closeMobileMenu()">Find Talent</a>
+        <a routerLink="/client/post-job" (click)="closeMobileMenu()">Post a Job</a>
+        <a routerLink="/messages" (click)="closeMobileMenu()">Messages</a>
+        <a routerLink="/profile" (click)="closeMobileMenu()">Profile</a>
+      </ng-container>
+
+      <!-- Admin -->
+      <ng-container *ngIf="isAdmin()">
+        <a routerLink="/admin" (click)="closeMobileMenu()">Dashboard</a>
+        <a routerLink="/admin/users" (click)="closeMobileMenu()">Users</a>
+        <a routerLink="/admin/jobs" (click)="closeMobileMenu()">Jobs</a>
+      </ng-container>
+
+    </nav>
+  </aside>
+
+</header>
+<!-- Mobile Backdrop -->
+<div *ngIf="isMobileMenuOpen()" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 md:hidden"
+  (click)="closeMobileMenu()"></div>

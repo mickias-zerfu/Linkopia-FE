@@ -1,0 +1,42 @@
+/* Tailwind base + components + utilities (must be before other styles) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import variables and global overrides */
+@import 'styles/variables';
+@import 'styles/theme-overrides';
+
+/* Your global styles */
+body {
+  font-family: "Inter", "Roboto", sans-serif;
+  background-color: #f7f8fa;
+  color: #222;
+}
+:root {
+  /* Light theme */
+  --bg-header: rgba(255, 255, 255, 0.9);
+  --bg-surface: #ffffff;
+  --text-primary: #0f172a;   /* slate-900 */
+  --text-secondary: #475569; /* slate-600 */
+  --border-subtle: #e5e7eb;
+
+  --primary: #16a34a;        /* green-600 */
+  --primary-dark: #15803d;
+
+  --shadow-header: 0 1px 8px rgba(0, 0, 0, 0.04);
+}
+
+.dark {
+  /* Dark theme */
+  --bg-header: rgba(15, 23, 42, 0.85);
+  --bg-surface: #020617;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-subtle: #1e293b;
+
+  --primary: #22c55e;
+  --primary-dark: #16a34a;
+
+  --shadow-header: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
